@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Desktop
+Comment=Taskbar, launcher and window management
+Exec=desktop-interface
+Categories=System;
+# The shell is already running; a menu entry that relaunches it would do nothing useful.
+NoDisplay=true

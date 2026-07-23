@@ -1,0 +1,62 @@
+[package]
+id = "desktop-interface"
+name = "Desktop"
+version = "0.1.0"
+authors = ["RetrOS"]
+description = "Taskbar, app launcher and the window drag/resize/focus policy."
+kind = "lua"
+entry = "src/main.lua"
+core = true
+
+# This package is the desktop shell, so it holds every privileged permission there is.
+# That is not a template to copy: an ordinary app should declare none of these.
+[permissions]
+# Sees input even when an app window has focus, so it can drag windows and open the
+# launcher no matter what is in front.
+global_input = true
+# Moves, resizes, raises and closes other packages' windows. plans.md §3.1 puts that
+# policy here rather than in the core.
+window_manager = true
+# Publishes shell state (the launcher's open/closed state, the focused package) for
+# other packages to read.
+shared_mem_write = true
+# Keeps running while unfocused -- the taskbar clock would stop otherwise.
+background_tick = true
+# Shut Down and Restart at the bottom of the start menu. The shell is where a user
+# expects to find them, and it already holds every other privileged permission.
+power = true
+
+[window]
+# A transparent, full-screen surface floating above every app window: the parts the
+# shell does not paint let the windows below show through.
+fullscreen = true
+always_on_top = true
+decorated = false
+resizable = false
+
+[settings]
+category = "Appearance"
+title = "Desktop"
+
+[[settings.option]]
+key = "taskbar_position"
+type = "enum"
+choices = ["bottom", "top"]
+default = "bottom"
+label = "Taskbar position"
+help = "Which edge of the screen the taskbar sits on."
+
+[[settings.option]]
+key = "clock_format"
+type = "enum"
+choices = ["24-hour", "12-hour", "hidden"]
+default = "24-hour"
+label = "Clock format"
+help = "How the taskbar clock reads the time, or nothing at all."
+
+[[settings.option]]
+key = "show_desktop_icons"
+type = "bool"
+default = "true"
+label = "Show desktop icons"
+help = "Draw shortcuts on the desktop background."
